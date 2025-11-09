@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SPARRING | Sign In</title>
+  <style>
+    :root{
+      --primary:#01454D;
+      --muted:#f4fcff;
+      --teal:#0aa1b5;
+      --text:#222;
+      --soft:#e6f5fa;
+      --card:#ffffff;
+      --field:#f7f9fa;
+      --border:#cfd8dc;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:'Poppins',Arial,sans-serif;
+      color:var(--text);
+      background:linear-gradient(180deg,#ffffff 0%, #eef9ff 100%);
+      -webkit-font-smoothing:antialiased;
+    }
+
+    /* Back button */
+    .back-btn{
+      position:fixed; top:16px; left:16px;
+      width:42px;height:42px;border-radius:999px;
+      display:grid;place-items:center;
+      border:2px solid #cfd8dc;color:#37474f;text-decoration:none;
+      background:#fff; box-shadow:0 2px 6px rgba(0,0,0,.06);
+      z-index:5;
+    }
+
+    /* Auth container */
+    .auth-wrap{
+      max-width:1100px;
+      margin:70px auto;
+      padding:16px;
+    }
+    .auth-card{
+      display:grid;
+      grid-template-columns:1.05fr 1fr;
+      gap:0;
+      background:#eef1f4;
+      border-radius:18px;
+      overflow:hidden;
+      box-shadow:0 16px 40px rgba(10,10,10,.08);
+    }
+
+    /* Left: hero text */
+    .left-pane{
+      position:relative;
+      padding:28px;
+      background:#fff;
+      border-top-left-radius:18px;
+      border-bottom-left-radius:18px;
+    }
+    .left-pane .panel{
+      height:100%;
+      border-radius:14px;
+      overflow:hidden;
+      background:#ddeff6;
+      position:relative;
+    }
+    .left-bg{
+      position:absolute; inset:0;
+      width:100%; height:100%; object-fit:cover;
+      filter:brightness(.9);
+    }
+    .left-overlay{
+      position:absolute; inset:0;
+      background:linear-gradient(0deg, rgba(255,255,255,.95) 0%, rgba(255,255,255,.75) 35%, rgba(255,255,255,.55) 60%, rgba(255,255,255,.35) 100%);
+    }
+    .left-content{
+      position:relative; z-index:1;
+      padding:24px;
+      max-width:520px;
+    }
+    .left-title{
+      font-size:56px; line-height:1.04; font-weight:900; margin:0 0 18px;
+    }
+    .left-desc{
+      font-size:18px; line-height:1.9; color:#2f3a3f; margin:0;
+    }
+
+    /* Right: form */
+    .right-pane{
+      background:#e9ecef;
+      padding:44px 40px 34px;
+      position:relative;
+      border-top-right-radius:18px;
+      border-bottom-right-radius:18px;
+    }
+    
+    .brand{
+      font-size:40px; font-weight:900; letter-spacing:1px; color:#3b3b3b;
+    }
+    .welcome{ font-size:34px; font-weight:700; margin:6px 0 18px; color:#3c3c3c; }
+
+    .field{
+      margin:12px 0;
+      position:relative;
+    }
+    .label{font-size:12px;color:#546e7a;display:block;margin:6px 0}
+    .input{
+      width:100%; height:48px; border-radius:10px;
+      border:1.5px solid #cfd8dc; background:#fff;
+      padding:0 44px 0 14px; font-size:14px; outline:none;
+    }
+    .input:focus{border-color:#90c4cf; box-shadow:0 0 0 4px rgba(14,165,188,.12)}
+    .icon-btn{
+      position:absolute; right:10px; top:50%; transform:translateY(-50%);
+      width:32px;height:32px;border-radius:8px;border:1px solid #d9e2e6;
+      background:#fff; display:grid;place-items:center; cursor:default;
+    }
+    .helper-row{
+      display:flex; justify-content:flex-end; align-items:center;
+      margin-top:6px;
+    }
+    .helper-row a{ color:#37474f; font-size:12.5px; text-decoration:none }
+    .helper-row a:hover{ text-decoration:underline }
+
+    .btn{
+      width:100%; height:50px; border:none; border-radius:10px;
+      background:#008fb0; color:#fff; font-weight:700; font-size:16px;
+      box-shadow:0 10px 22px rgba(0,143,176,.25); cursor:pointer;
+      margin:16px 0 10px;
+    }
+    .meta{
+      text-align:center; font-size:13px; color:#5b6a70; margin:6px 0 2px;
+    }
+    .meta a{ color:#0087b5; text-decoration:none; font-weight:700 }
+    .meta a:hover{ text-decoration:underline }
+
+    
+    .divider{
+      display:flex; align-items:center; gap:16px; margin:12px 0 14px;
+      justify-content:center; color:#6b7c82; font-size:12.5px;
+    }
+    .divider .line{
+      height:1px; width:120px; background:#cfd8dc;
+    }
+
+    
+    .google{
+      display:inline-flex; align-items:center; gap:10px;
+      border:1px solid #cfd8dc; background:#fff; height:42px;
+      padding:0 16px; border-radius:10px; cursor:pointer;
+      margin:0 auto; font-weight:600; font-size:14px;
+    }
+    .g-logo{width:20px;height:20px;display:inline-block}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .auth-card{ grid-template-columns:1fr; }
+      .left-title{ font-size:44px }
+      .right-pane::before{ top:-11px }
+    }
+    @media (max-width: 640px){
+      .auth-wrap{ margin:56px auto }
+      .left-title{ font-size:36px }
+      .left-desc{ font-size:16px }
+      .right-pane{ padding:30px 20px }
+      .divider .line{ width:80px }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Back -->
+  <a class="back-btn" href="home.html" aria-label="Back to Home">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M15 18l-6-6 6-6"/>
+    </svg>
+  </a>
+
+  <!-- Auth -->
+  <main class="auth-wrap">
+    <section class="auth-card" aria-label="Sign in card">
+
+      <!-- Left panel -->
+      <div class="left-pane">
+        <div class="panel">
+          <img class="left-bg" src="assets\gambarlogin.jpg" alt="">
+          <div class="left-overlay"></div>
+          <div class="left-content">
+            <h1 class="left-title">Find Your<br/>Perfect Sports<br/>Partner</h1>
+            <p class="left-desc">
+              Connect with players, book venues, and join communities. From beginners to pros,
+              SPARRING makes it easy to get in the game.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right panel (form) -->
+      <div class="right-pane">
+        <div class="brand">SPARRING</div>
+        <div class="welcome">Welcome</div>
+
+        <form action="#" method="post" novalidate>
+          <label class="label" for="email">Email</label>
+          <div class="field">
+            <input class="input" id="email" type="email" placeholder="Email" required>
+          </div>
+
+          <label class="label" for="password">Password</label>
+          <div class="field">
+            <input class="input" id="password" type="password" placeholder="Password" required>
+            <span class="icon-btn" aria-hidden="true" title="Show password (UI only)">
+              <!-- eye icon -->
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#37474f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </span>
+          </div>
+
+          <div class="helper-row">
+            <a href="#">Forgot Password?</a>
+          </div>
+
+          <button class="btn" type="submit"> <a href="home.html">Sign In</a></button>
+
+          <p class="meta">Don't have an account yet? <a href="home.html">Sign Up Here</a></p>
+
+          <div class="divider" aria-hidden="true">
+            <span class="line"></span>
+            <span>or sign in with</span>
+            <span class="line"></span>
+          </div>
+
+          <div style="text-align:center;">
+            <button type="button" class="google" title="Sign in with Google (UI only)">
+              <span class="g-logo">
+                <!-- Google "G" SVG -->
+                <svg viewBox="0 0 533.5 544.3" width="20" height="20">
+                  <path fill="#EA4335" d="M533.5 278.4c0-18.6-1.7-36.5-4.9-53.9H272v102h146.9c-6.3 34-25 62.8-53.3 82.2v68h86.2c50.5-46.5 81.7-115 81.7-198.3z"/>
+                  <path fill="#34A853" d="M272 544.3c72.9 0 134-24.1 178.6-65.6l-86.2-68c-24 16.1-54.7 25.6-92.4 25.6-70.9 0-131-47.8-152.4-111.9H31.6v70.2C75.8 486.3 167.6 544.3 272 544.3z"/>
+                  <path fill="#4A90E2" d="M119.6 324.4c-10.9-32.6-10.9-67.9 0-100.5V153.7H31.6c-43.7 87.5-43.7 191.2 0 278.7l88-68z"/>
+                  <path fill="#FBBC05" d="M272 106.6c39.6-.6 77.5 14 106.3 40.8l79.4-79.4C405.8 24.2 345.3 0 272 0 167.6 0 75.8 58 31.6 153.7l88 70.2C141 154.6 201.1 106.6 272 106.6z"/>
+                </svg>
+              </span>
+              Google
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>
